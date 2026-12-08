@@ -113,7 +113,7 @@ const myFavoriteFootballTeam = {
       nickname: null,
     },
     {
-      name: "Brian Mbeumo",
+      name: "Bryan Mbeumo",
       position: "forward",
       number: 19,
       isCaptain: false,
