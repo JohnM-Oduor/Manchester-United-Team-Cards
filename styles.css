@@ -1,3 +1,8 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
 *,
 *::before,
 *::after {
@@ -7,57 +12,501 @@
 }
 
 :root {
-  --dark-grey: #0a0a23;
-  --light-grey: #f5f6f7;
+  --background: #080d1b;
+  --card-background: #111c33;
+  --border: #263653;
   --white: #ffffff;
-  --black: #000;
+  --muted: #aab7ce;
+  --accent: #e11d48;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--dark-grey);
-  text-align: center;
-  padding: 10px;
+  background: var(--background);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  padding: 24px 5%;
+  overflow-x: hidden;
 }
-.title,
-.options-label,
-.team-stats,
-footer {
+
+main {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   2. PAGE TITLE
+===================================== */
+
+.title {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 25px 0 40px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: var(--muted);
+  text-align: center;
+  margin-top: -25px;
+  margin-bottom: 35px;
+  font-size: 1rem;
+}
+
+/* =====================================
+   3. CLUB HEADER
+===================================== */
+
+.club-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 15px 25px 25px;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 auto 30px;
+  max-width: 1700px;
+}
+
+.club-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.club-brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.club-brand h2 {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
   color: var(--white);
 }
 
-.title {
-  margin: 1.3rem 0;
+.club-brand p {
+  color: #fb7185;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  margin-top: 5px;
 }
+
+.header-title {
+  text-align: center;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  white-space: nowrap;
+}
+
+.club-description {
+  color: var(--muted);
+  text-align: right;
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  overflow-wrap: anywhere;
+}
+
+.club-season {
+  color: var(--muted);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* =====================================
+   4. TEAM INFORMATION
+===================================== */
 
 .team-stats {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  font-size: 1.3rem;
-  margin: 1.2rem 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 35px;
 }
+
+.team-stats p {
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  min-width: 0;
+}
+
+.team-stats span {
+  display: block;
+  color: var(--white);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: bold;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   5. PLAYER FILTER
+===================================== */
 
 .options-label {
-  font-size: 1.2rem;
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-right: 10px;
 }
 
+#players {
+  background: var(--card-background);
+  color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  max-width: 100%;
+}
+
+#players:focus {
+  border-color: var(--accent);
+}
+
+#players option {
+  background: var(--card-background);
+  color: var(--white);
+}
+
+/* =====================================
+   6. PLAYER CARDS
+===================================== */
+
 .cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 30px auto;
+  width: 100%;
 }
 
 .player-card {
-  background-color: var(--light-grey);
-  padding: 1.3rem;
-  margin: 1.2rem;
-  width: 300px;
-  border-radius: 15px;
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    #172541,
+    #10182b
+  );
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  min-height: 190px;
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-@media (max-width: 768px) {
+.player-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+}
+
+.player-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.player-card h2 {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.player-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.position-badge {
+  display: inline-block;
+  background: rgba(225, 29, 72, 0.15);
+  color: #fb7185;
+  border: 1px solid rgba(225, 29, 72, 0.3);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.player-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.player-card p strong {
+  color: var(--white);
+}
+
+/* =====================================
+   7. FOOTER
+===================================== */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+}
+
+/* =====================================
+   8. LARGE LAPTOPS
+   1200px and below
+===================================== */
+
+@media (max-width: 1200px) {
+  .club-header {
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 12px;
+  }
+
   .team-stats {
+    gap: 14px;
+  }
+
+  .cards {
+    gap: 18px;
+  }
+
+  .player-card {
+    padding: 20px;
+  }
+}
+
+/* =====================================
+   9. TABLETS AND SMALL LAPTOPS
+   900px and below
+===================================== */
+
+@media (max-width: 900px) {
+  .club-header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 20px 10px;
+  }
+
+  .club-brand {
+    justify-content: center;
+  }
+
+  .club-description {
+    text-align: center;
+  }
+
+  .header-title {
+    white-space: normal;
+  }
+
+  .team-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================
+   10. MOBILE PHONES
+   550px and below
+===================================== */
+
+@media (max-width: 550px) {
+  body {
+    padding: 15px 12px;
+  }
+
+  .club-header {
+    gap: 15px;
+    padding: 12px 5px 20px;
+  }
+
+  .club-brand {
     flex-direction: column;
+    gap: 8px;
+  }
+
+  .club-brand img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .club-brand h2 {
+    font-size: 1.2rem;
+  }
+
+  .club-brand p {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+  }
+
+  .header-title {
+    font-size: 1.8rem;
+    line-height: 1.2;
+  }
+
+  .club-description {
+    font-size: 0.8rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+    margin: 25px 0 30px;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+  }
+
+  .team-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .team-stats p {
+    padding: 17px 12px;
+  }
+
+  .team-stats span {
+    font-size: 1rem;
+  }
+
+  .options-label {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+  }
+
+  #players {
+    width: 100%;
+    padding: 13px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 25px;
+  }
+
+  .player-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .player-card h2 {
+    font-size: 1.15rem;
+  }
+
+  .player-number {
+    font-size: 1.7rem;
+  }
+
+  footer {
+    padding: 20px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* =====================================
+   11. VERY SMALL PHONES
+   360px and below
+===================================== */
+
+@media (max-width: 360px) {
+  body {
+    padding: 10px 8px;
+  }
+
+  .club-header {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .club-brand h2 {
+    font-size: 1.05rem;
+  }
+
+  .header-title {
+    font-size: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .team-stats p {
+    font-size: 0.85rem;
+  }
+
+  .player-card {
+    padding: 17px;
+  }
+
+  .player-card h2 {
+    font-size: 1rem;
+  }
+
+  .player-number {
+    font-size: 1.4rem;
+  }
+}
+
+/* =====================================
+   12. ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .player-card:hover {
+    transform: none;
   }
 }

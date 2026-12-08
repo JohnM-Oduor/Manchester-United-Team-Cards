@@ -236,21 +236,35 @@ teamName.textContent = team;
 worldCupYear.textContent = year;
 headCoach.textContent = coachName;
 
+
 const setPlayerCards = (arr = players) => {
-  playerCards.innerHTML += arr
+  playerCards.innerHTML = arr
     .map(
       ({ name, position, number, isCaptain, nickname }) => {
         return `
-        <div class="player-card">
-          <h2>${isCaptain ? "(Captain)" : ""} ${name}</h2>
-          <p>Position: ${position}</p>
-          <p>Number: ${number}</p>
-          <p>Nickname: ${nickname !== null ? nickname : "N/A"}</p>
-        </div>
-      ` }
+          <div class="player-card">
+            <div class="card-top">
+              <h2>${isCaptain ? "(Captain) " : ""}${name}</h2>
+
+              <span class="player-number">
+                ${String(number).padStart(2, "0")}
+              </span>
+            </div>
+
+            <span class="position-badge">
+              ${position.toLowerCase()}
+            </span>
+
+            <p>Position: <strong>${position.toLowerCase()}</strong></p>
+            <p>Number: <strong>${number}</strong></p>
+            <p>Nickname: <strong>${nickname ?? "N/A"}</strong></p>
+          </div>
+        `;
+      }
     )
     .join("");
 };
+setPlayerCards();
 
 playersDropdownList.addEventListener("change", (e) => {
   playerCards.innerHTML = "";
