@@ -136,7 +136,7 @@ const myFavoriteFootballTeam = {
     {
       name: "Noussair Mazraoui",
       position: "defender",
-      number: 14,
+      number: 3,
       isCaptain: false,
       nickname: "Nous",
     },
@@ -157,7 +157,7 @@ const myFavoriteFootballTeam = {
     {
       name: "Diogo Dalot",
       position: "defender",
-      number: 16,
+      number: 2,
       isCaptain: false,
       nickname: null,
     },
