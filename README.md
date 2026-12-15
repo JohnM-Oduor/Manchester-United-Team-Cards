@@ -1,6 +1,6 @@
 
 # Manchester-United-Team-Cards
-This project is a dynamic web application that highlights the players and stats of **Manchester United 2024**. Built using modern JavaScript, HTML, and CSS, it allows users to explore detailed player profiles and filter teammates based on criteria like positions or nicknames. **This is a hyperlink to this project: [https://manchester-united-team-cards.netlify.app/](https://manchester-united-team-cards.netlify.app/)**
+This project is a dynamic web application that highlights the players and stats of **Manchester United 2027**. Built using modern JavaScript, HTML, and CSS, it allows users to explore detailed player profiles and filter teammates based on criteria like positions or nicknames. **This is a hyperlink to this project: [https://manchester-united-team-cards.netlify.app/](https://manchester-united-team-cards.netlify.app/)**
 
 ## Table of Contents
 
